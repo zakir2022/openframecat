@@ -1,0 +1,31 @@
+{
+  "job_id": "gas/HNO3/S0",
+  "kind": "gas",
+  "framework": "",
+  "framework_source": "",
+  "site_id": null,
+  "site_kind": "",
+  "site_multiplicity": null,
+  "metal": "",
+  "oxidation_state": null,
+  "adsorbate": "HNO3",
+  "unpaired": 0,
+  "charge": 0,
+  "metal_index": null,
+  "priority": 0,
+  "reactions": "",
+  "protocol": "OFC-PBEU-D3-v1",
+  "protocol_hash": "878f460572d6",
+  "potcars": [
+    "N",
+    "O",
+    "H"
+  ],
+  "input_hash": "c12a6439d275d35d8cd48619b4e9b7c88350694c5d95cd744c8d94e6d37750cc",
+  "metal_index_poscar": null,
+  "software": {
+    "openframecat": "0.1.0.dev0",
+    "reticore": "0.4.0.dev0",
+    "ase": "3.30.0"
+  }
+}

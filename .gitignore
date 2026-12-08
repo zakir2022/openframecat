@@ -1,0 +1,26 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+docs/_build/
+docs/jupyter_execute/
+*.db
+*_frameworks/
+site/
+.ipynb_checkpoints/
+docs/tutorials/split/
+docs/tutorials/my-bundle/
+docs/tutorials/*.cif
+docs/tutorials/*.json
+docs/tutorials/*.png
+
+# VASP files that are never committed under data/ (licence or size)
+POTCAR
+WAVECAR
+CHGCAR
+CHG
+vasprun.xml
+data/**/OUTCAR
+data/**/restart*/

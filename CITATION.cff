@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use OpenFrameCat or its data, please cite it as below."
+type: software
+title: "OpenFrameCat: an open dataset of metal sites in framework catalysts"
+abstract: >-
+  OpenFrameCat builds, checks and publishes a consistently computed DFT dataset of single
+  metal sites in covalent and metal-organic frameworks, with HER, CO2RR and NO3RR
+  intermediates in every plausible spin state, and benchmarks universal machine-learned
+  interatomic potentials against it.
+version: 0.1.0.dev0
+date-released: "2026-12-03"
+license: MIT
+repository-code: "https://github.com/zakir2022/openframecat"
+keywords:
+  - covalent organic frameworks
+  - metal-organic frameworks
+  - single-atom catalysis
+  - dataset
+  - density functional theory
+  - spin states
+  - machine-learned interatomic potentials
+authors:
+  - family-names: Ullah
+    given-names: Zakir
+    orcid: "https://orcid.org/0000-0001-8647-1986"
+    affiliation: "Department of Materials Science and Engineering, Chungnam National University"
+    email: azazay1@gmail.com

@@ -1,0 +1,33 @@
+{
+  "job_id": "porphine-box/site00-N4/Zn/NO2/S1",
+  "kind": "site",
+  "framework": "porphine-box",
+  "framework_source": "idealised D4h porphine, 22x22x15 A box",
+  "site_id": 0,
+  "site_kind": "N4",
+  "site_multiplicity": 1,
+  "metal": "Zn",
+  "oxidation_state": 2,
+  "adsorbate": "NO2",
+  "unpaired": 1,
+  "charge": 0,
+  "metal_index": 36,
+  "priority": 2,
+  "reactions": "NO3RR_NH3",
+  "protocol": "OFC-PBEU-D3-v1",
+  "protocol_hash": "878f460572d6",
+  "potcars": [
+    "N",
+    "C",
+    "H",
+    "Zn",
+    "O"
+  ],
+  "input_hash": "ebd0ac674f7fb7b463c3df65176a4560d895d1b3ee9bc0cdaf90ad68d6d2b526",
+  "metal_index_poscar": 37,
+  "software": {
+    "openframecat": "0.1.0.dev0",
+    "reticore": "0.4.0.dev0",
+    "ase": "3.30.0"
+  }
+}

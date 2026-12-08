@@ -1,0 +1,40 @@
+{
+  "created": "2026-12-04T03:19:27+00:00",
+  "tool": null,
+  "software": {
+    "reticore": "0.3.1",
+    "ase": "3.30.0",
+    "numpy": "2.5.3",
+    "python": "3.13.18"
+  },
+  "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+  "parameters": {
+    "code": "atk",
+    "name": "smoke_lcao_hse",
+    "writer_kwargs": {
+      "spin": false,
+      "functional": "HSE06",
+      "task": "scf",
+      "dispersion": false,
+      "kpts": [
+        3,
+        3,
+        3
+      ],
+      "settings": {
+        "max_steps": 2,
+        "density_mesh_cutoff_ha": 75.0,
+        "pw_cutoff_ha": 30.0
+      }
+    },
+    "metadata": {
+      "smoke": true
+    }
+  },
+  "structure": {
+    "formula": "Si2",
+    "natoms": 2,
+    "source": null,
+    "sha256": null
+  }
+}

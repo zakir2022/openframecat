@@ -1,0 +1,21 @@
+# OpenFrameCat porphine-box/site00-N4/Ni/COOH/S3 | OFC-test-U0 (3741b87a8c28) | charge 0
+PREC = Accurate
+ENCUT = 520.0
+EDIFF = 1e-05
+EDIFFG = -0.03
+IBRION = 2
+ISIF = 2
+NSW = 300
+ISMEAR = 0
+SIGMA = 0.05
+ISPIN = 2
+IVDW = 12
+LASPH = .TRUE.
+LREAL = Auto
+LORBIT = 11
+LCHARG = .FALSE.
+LWAVE = .FALSE.
+NUPDOWN = 3
+GGA = PE
+NELM = 200
+MAGMOM = 38*0 3.5 2*0

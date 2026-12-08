@@ -1,0 +1,30 @@
+{
+  "job_id": "gas/CO2/S0",
+  "kind": "gas",
+  "framework": "",
+  "framework_source": "",
+  "site_id": null,
+  "site_kind": "",
+  "site_multiplicity": null,
+  "metal": "",
+  "oxidation_state": null,
+  "adsorbate": "CO2",
+  "unpaired": 0,
+  "charge": 0,
+  "metal_index": null,
+  "priority": 0,
+  "reactions": "",
+  "protocol": "OFC-test-U0",
+  "protocol_hash": "3741b87a8c28",
+  "potcars": [
+    "C",
+    "O"
+  ],
+  "input_hash": "05e3d29d6229b1884cc6c8831c3ea6634b492a0350507f39161e4ba7c136131a",
+  "metal_index_poscar": null,
+  "software": {
+    "openframecat": "0.1.0.dev0",
+    "reticore": "0.4.0.dev0",
+    "ase": "3.30.0"
+  }
+}

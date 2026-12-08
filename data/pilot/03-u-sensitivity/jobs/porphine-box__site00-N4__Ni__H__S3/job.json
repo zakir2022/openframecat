@@ -1,0 +1,32 @@
+{
+  "job_id": "porphine-box/site00-N4/Ni/H/S3",
+  "kind": "site",
+  "framework": "porphine-box",
+  "framework_source": "idealised D4h porphine, 22x22x15 A box",
+  "site_id": 0,
+  "site_kind": "N4",
+  "site_multiplicity": 1,
+  "metal": "Ni",
+  "oxidation_state": 2,
+  "adsorbate": "H",
+  "unpaired": 3,
+  "charge": 0,
+  "metal_index": 36,
+  "priority": 0,
+  "reactions": "HER",
+  "protocol": "OFC-test-U0",
+  "protocol_hash": "3741b87a8c28",
+  "potcars": [
+    "N",
+    "C",
+    "H",
+    "Ni"
+  ],
+  "input_hash": "b6660c9823a33f209f588893068ab75bff79220a57b616e09d05fde9ebcc2a7c",
+  "metal_index_poscar": 37,
+  "software": {
+    "openframecat": "0.1.0.dev0",
+    "reticore": "0.4.0.dev0",
+    "ase": "3.30.0"
+  }
+}

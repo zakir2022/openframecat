@@ -1,0 +1,30 @@
+{
+  "job_id": "gas/NH3/S0",
+  "kind": "gas",
+  "framework": "",
+  "framework_source": "",
+  "site_id": null,
+  "site_kind": "",
+  "site_multiplicity": null,
+  "metal": "",
+  "oxidation_state": null,
+  "adsorbate": "NH3",
+  "unpaired": 0,
+  "charge": 0,
+  "metal_index": null,
+  "priority": 0,
+  "reactions": "",
+  "protocol": "OFC-PBEU-D3-v1",
+  "protocol_hash": "878f460572d6",
+  "potcars": [
+    "N",
+    "H"
+  ],
+  "input_hash": "4af75f6d6efaf25ff737a184a20a32d54f1206eedc57868fc437df0fec3c4b8c",
+  "metal_index_poscar": null,
+  "software": {
+    "openframecat": "0.1.0.dev0",
+    "reticore": "0.4.0.dev0",
+    "ase": "3.30.0"
+  }
+}

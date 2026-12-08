@@ -1,0 +1,30 @@
+{
+  "job_id": "gas/H2O/S0",
+  "kind": "gas",
+  "framework": "",
+  "framework_source": "",
+  "site_id": null,
+  "site_kind": "",
+  "site_multiplicity": null,
+  "metal": "",
+  "oxidation_state": null,
+  "adsorbate": "H2O",
+  "unpaired": 0,
+  "charge": 0,
+  "metal_index": null,
+  "priority": 0,
+  "reactions": "",
+  "protocol": "OFC-test-U0",
+  "protocol_hash": "3741b87a8c28",
+  "potcars": [
+    "O",
+    "H"
+  ],
+  "input_hash": "835a571a552db121c659b51ae4391184b6932a4891bb1b7761e26f07014e8552",
+  "metal_index_poscar": null,
+  "software": {
+    "openframecat": "0.1.0.dev0",
+    "reticore": "0.4.0.dev0",
+    "ase": "3.30.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "01-cutoff/ENCUT520": 6,
+  "01-cutoff/ENCUT400": 6,
+  "01-cutoff/ENCUT450": 6,
+  "01-cutoff/ENCUT600": 6,
+  "02-reference": 171,
+  "03-u-sensitivity": 29,
+  "total_jobs": 224
+}

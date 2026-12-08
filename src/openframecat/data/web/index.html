@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenFrameCat browser</title>
+<style>
+  :root { --fg:#1d232b; --muted:#5d6875; --line:#e3e7ec; --bg:#fff; --soft:#f5f7f9; --accent:#1f6feb; --warn:#9a5b00; --warnbg:#fff6e5; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6e9ed; --muted:#9aa5b1; --line:#2c333b; --bg:#14181d; --soft:#1b2027; --accent:#58a6ff; --warn:#f0b35a; --warnbg:#2d2410; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--fg); background:var(--bg); }
+  header { padding:20px 28px 8px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0; }
+  .banner { margin:12px 28px 0; padding:10px 14px; border-radius:6px; background:var(--warnbg); color:var(--warn); display:none; }
+  nav { display:flex; gap:4px; padding:12px 28px 0; border-bottom:1px solid var(--line); }
+  nav button { border:0; background:none; color:var(--muted); padding:8px 12px; cursor:pointer; font:inherit; border-bottom:2px solid transparent; }
+  nav button.on { color:var(--fg); border-color:var(--accent); }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; padding:14px 28px; align-items:center; }
+  .bar label { color:var(--muted); font-size:12px; display:flex; flex-direction:column; gap:3px; }
+  select, input { font:inherit; padding:5px 8px; border:1px solid var(--line); border-radius:5px; background:var(--bg); color:var(--fg); min-width:120px; }
+  .count { margin-left:auto; color:var(--muted); }
+  .wrap { padding:0 28px 28px; overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+  th, td { text-align:left; padding:6px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { position:sticky; top:0; background:var(--bg); cursor:pointer; color:var(--muted); font-weight:600; font-size:12px; }
+  th.num, td.num { text-align:right; }
+  tbody tr:hover { background:var(--soft); cursor:pointer; }
+  .pill { display:inline-block; padding:1px 7px; border-radius:10px; font-size:12px; background:var(--soft); }
+  .pill.converged { color:#1a7f37; } .pill.failed { color:#cf222e; } .pill.unconverged { color:var(--warn); }
+  dialog { border:1px solid var(--line); border-radius:8px; max-width:640px; width:92vw; background:var(--bg); color:var(--fg); }
+  dialog dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 16px; margin:0; }
+  dialog dt { color:var(--muted); } dialog dd { margin:0; word-break:break-all; }
+  .hidden { display:none; }
+  footer { padding:0 28px 28px; color:var(--muted); font-size:12px; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>OpenFrameCat</h1>
+  <p class="sub" id="meta"></p>
+</header>
+<div class="banner" id="synthetic">This build contains synthetic demonstration records. They are not DFT results.</div>
+<nav>
+  <button class="on" data-tab="records">Calculations</button>
+  <button data-tab="sites">Sites and descriptors</button>
+</nav>
+<section id="records">
+  <div class="bar" id="filters"></div>
+  <div class="wrap"><table id="rtable"><thead></thead><tbody></tbody></table></div>
+</section>
+<section id="sites" class="hidden">
+  <div class="bar" id="sfilters"></div>
+  <div class="wrap"><table id="stable"><thead></thead><tbody></tbody></table></div>
+</section>
+<dialog id="detail"><form method="dialog"><dl id="dl"></dl><p><a id="dlink" download>Download structure (extxyz)</a> &nbsp; <button>Close</button></p></form></dialog>
+<footer>Static page built by <code>openframecat web</code>. Data: <a href="records.json">records.json</a> · <a href="sites.json">sites.json</a></footer>
+<script>
+const DATA = /*__DATA__*/;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = v => (typeof v === "number" && !Number.isInteger(v)) ? v.toFixed(3) : esc(v ?? "");
+const RCOLS = [["framework","Framework"],["site_kind","Site"],["metal","Metal"],["adsorbate","Adsorbate"],["unpaired","Unpaired e⁻",1],["status","Status"],["energy","Energy (eV)",1],["fmax","fmax (eV/Å)",1],["magmom_metal","μ(M) (μB)",1],["kind","Kind"]];
+const RFILTERS = ["framework","metal","adsorbate","status","kind"];
+
+document.getElementById("meta").textContent =
+  `${DATA.records.length} calculations · ${DATA.sites.length} metal sites · protocol ${DATA.meta.protocols.join(", ")} · schema ${DATA.meta.schema_version} · built ${DATA.meta.built}`;
+if (DATA.meta.synthetic) document.getElementById("synthetic").style.display = "block";
+
+function table(el, cols, rows, onclick) {
+  const thead = el.querySelector("thead"), tbody = el.querySelector("tbody");
+  let sortKey = null, asc = true;
+  function draw(list) {
+    thead.innerHTML = "<tr>" + cols.map(([k,l,n]) => `<th data-k="${esc(k)}" class="${n?"num":""}">${esc(l)}</th>`).join("") + "</tr>";
+    tbody.innerHTML = list.map((r,i) => "<tr data-i='"+i+"'>" + cols.map(([k,,n]) =>
+      `<td class="${n?"num":""}">${k==="status" ? `<span class="pill ${esc(r[k])}">${esc(r[k])}</span>` : (k==="adsorbate" && r.kind==="site" ? (r[k] ? "*"+esc(r[k]) : "*") : fmt(r[k]))}</td>`).join("") + "</tr>").join("");
+    thead.querySelectorAll("th").forEach(th => th.onclick = () => {
+      const k = th.dataset.k; asc = sortKey === k ? !asc : true; sortKey = k;
+      list.sort((a,b) => { const x=a[k], y=b[k]; if (x==null) return 1; if (y==null) return -1; return (x>y?1:x<y?-1:0) * (asc?1:-1); });
+      draw(list);
+    });
+    if (onclick) tbody.querySelectorAll("tr").forEach(tr => tr.onclick = () => onclick(list[+tr.dataset.i]));
+  }
+  return draw;
+}
+
+function filters(el, keys, rows, redraw, extraSearch) {
+  const state = {};
+  el.innerHTML = keys.map(k => {
+    const vals = [...new Set(rows.map(r => r[k]).filter(v => v !== undefined && v !== null && v !== ""))].sort();
+    return `<label>${esc(k)}<select data-k="${esc(k)}"><option value="">all</option>${vals.map(v=>`<option>${esc(v)}</option>`).join("")}</select></label>`;
+  }).join("") + `<label>search<input type="search" placeholder="job id contains…"></label><span class="count"></span>`;
+  const count = el.querySelector(".count");
+  function apply() {
+    const q = el.querySelector("input").value.toLowerCase();
+    const list = rows.filter(r => keys.every(k => !state[k] || String(r[k]) === state[k]) && (!q || JSON.stringify(r).toLowerCase().includes(q)));
+    count.textContent = `${list.length} of ${rows.length}`;
+    redraw(list);
+  }
+  el.querySelectorAll("select").forEach(s => s.onchange = () => { state[s.dataset.k] = s.value; apply(); });
+  el.querySelector("input").oninput = apply;
+  apply();
+}
+
+function showDetail(r) {
+  document.getElementById("dl").innerHTML = Object.entries(r).filter(([,v]) => v !== null && v !== "" && typeof v !== "object")
+    .map(([k,v]) => `<dt>${esc(k)}</dt><dd>${fmt(v)}</dd>`).join("");
+  const a = document.getElementById("dlink");
+  if (r.structure_file) { a.href = r.structure_file; a.style.display = ""; } else a.style.display = "none";
+  document.getElementById("detail").showModal();
+}
+
+filters(document.getElementById("filters"), RFILTERS, DATA.records, table(document.getElementById("rtable"), RCOLS, null, showDetail));
+
+const SKEYS = [...new Set(DATA.sites.flatMap(r => Object.keys(r)))];
+const SCOLS = SKEYS.map(k => [k, k, DATA.sites.some(r => typeof r[k] === "number")]);
+filters(document.getElementById("sfilters"), ["framework","metal"], DATA.sites, table(document.getElementById("stable"), SCOLS, null, null));
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("hidden", s.id !== b.dataset.tab));
+});
+</script>
+</body>
+</html>

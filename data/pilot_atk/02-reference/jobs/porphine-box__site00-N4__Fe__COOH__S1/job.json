@@ -1,0 +1,28 @@
+{
+  "job_id": "porphine-box/site00-N4/Fe/COOH/S1",
+  "kind": "site",
+  "framework": "porphine-box",
+  "framework_source": "idealised D4h porphine, 22x22x15 A box",
+  "site_id": 0,
+  "site_kind": "N4",
+  "site_multiplicity": 1,
+  "metal": "Fe",
+  "oxidation_state": 2,
+  "adsorbate": "COOH",
+  "unpaired": 1,
+  "charge": 0,
+  "metal_index": 36,
+  "priority": 1,
+  "reactions": "CO2RR_CO",
+  "protocol": "OFC-ATK-PBEU-D3-v1",
+  "protocol_hash": "d86fd345e2b8",
+  "engine": "atk",
+  "potcars": [],
+  "input_hash": "2f1e8f36673804849292113c15583f61c9b3ce953a2a4051767726005ed95bf8",
+  "metal_index_poscar": 36,
+  "software": {
+    "openframecat": "0.1.0.dev0",
+    "reticore": "0.4.0.dev0",
+    "ase": "3.30.0"
+  }
+}

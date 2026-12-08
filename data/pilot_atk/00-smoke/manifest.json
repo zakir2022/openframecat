@@ -1,0 +1,53 @@
+{
+  "name": "atk_smoke",
+  "scheduler": {
+    "kind": "slurm",
+    "header": [
+      "#SBATCH --ntasks=8",
+      "#SBATCH -t 01:00:00"
+    ],
+    "setup": [],
+    "commands": {},
+    "max_parallel": null
+  },
+  "jobs": [
+    {
+      "name": "smoke_lcao_pbeu",
+      "code": "atk",
+      "directory": "smoke_lcao_pbeu",
+      "metadata": {
+        "smoke": true
+      }
+    },
+    {
+      "name": "smoke_pw_pbe",
+      "code": "atk",
+      "directory": "smoke_pw_pbe",
+      "metadata": {
+        "smoke": true
+      }
+    },
+    {
+      "name": "smoke_lcao_hse",
+      "code": "atk",
+      "directory": "smoke_lcao_hse",
+      "metadata": {
+        "smoke": true
+      }
+    }
+  ],
+  "provenance": {
+    "created": "2026-12-04T03:19:27+00:00",
+    "tool": "reticore.jobs",
+    "software": {
+      "reticore": "0.3.1",
+      "ase": "3.30.0",
+      "numpy": "2.5.3",
+      "python": "3.13.18"
+    },
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "parameters": {
+      "njobs": 3
+    }
+  }
+}

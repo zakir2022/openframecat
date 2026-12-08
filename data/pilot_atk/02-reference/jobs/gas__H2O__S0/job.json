@@ -1,0 +1,28 @@
+{
+  "job_id": "gas/H2O/S0",
+  "kind": "gas",
+  "framework": "",
+  "framework_source": "",
+  "site_id": null,
+  "site_kind": "",
+  "site_multiplicity": null,
+  "metal": "",
+  "oxidation_state": null,
+  "adsorbate": "H2O",
+  "unpaired": 0,
+  "charge": 0,
+  "metal_index": null,
+  "priority": 0,
+  "reactions": "",
+  "protocol": "OFC-ATK-PBEU-D3-v1",
+  "protocol_hash": "d86fd345e2b8",
+  "engine": "atk",
+  "potcars": [],
+  "input_hash": "d2e7c099db1fcfc09f3e4afcdde505df5e0753391e100103e2e97de82d3e3d0a",
+  "metal_index_poscar": null,
+  "software": {
+    "openframecat": "0.1.0.dev0",
+    "reticore": "0.4.0.dev0",
+    "ase": "3.30.0"
+  }
+}

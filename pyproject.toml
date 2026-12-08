@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openframecat"
+version = "0.1.0.dev0"
+description = "An open, consistently computed dataset of metal sites in COF and MOF catalysts, with an ML-potential benchmark"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Zakir Ullah", email = "azazay1@gmail.com" }]
+keywords = ["COF", "MOF", "single-atom catalysis", "DFT", "dataset", "spin states", "ML potentials"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Chemistry",
+  "Topic :: Scientific/Engineering :: Physics",
+  "Intended Audience :: Science/Research",
+]
+dependencies = [
+  "reticore>=0.3",
+  "ase>=3.23",
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+mace = ["mace-torch"]
+uma = ["fairchem-core"]
+orb = ["orb-models"]
+ml = ["reticore>=0.4.0.dev0", "scikit-learn>=1.3", "joblib>=1.2"]
+docs = ["sphinx>=7", "myst-nb>=1.0", "furo", "matplotlib>=3.7"]
+dev = ["pytest>=7", "ruff>=0.5", "matplotlib>=3.7", "nbclient", "ipykernel", "nbformat", "scikit-learn>=1.3", "joblib>=1.2"]
+
+[project.scripts]
+openframecat = "openframecat.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/zakir2022/openframecat"
+Documentation = "https://openframecat.readthedocs.io"
+Issues = "https://github.com/zakir2022/openframecat/issues"
+Changelog = "https://github.com/zakir2022/openframecat/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openframecat"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

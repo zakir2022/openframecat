@@ -1,0 +1,21 @@
+# OpenFrameCat gas/H2/S0 | OFC-test-ENCUT450 (5a2e71cc6bf9) | charge 0
+PREC = Accurate
+ENCUT = 450.0
+EDIFF = 1e-05
+EDIFFG = -0.03
+IBRION = 2
+ISIF = 2
+NSW = 300
+ISMEAR = 0
+SIGMA = 0.05
+ISPIN = 2
+IVDW = 12
+LASPH = .TRUE.
+LREAL = Auto
+LORBIT = 11
+LCHARG = .FALSE.
+LWAVE = .FALSE.
+NUPDOWN = 0
+GGA = PE
+NELM = 200
+MAGMOM = 2*0

@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "jobs": 171,
+    "by_kind": {
+      "site": 165,
+      "gas": 6
+    },
+    "by_metal": {
+      "Mn": 43,
+      "Fe": 36,
+      "Co": 31,
+      "Ni": 24,
+      "Cu": 19,
+      "Zn": 12
+    },
+    "by_state": {
+      "*": 12,
+      "*H": 15,
+      "*COOH": 15,
+      "*CO": 12,
+      "*NO3": 15,
+      "*NO2": 15,
+      "*NO": 15,
+      "*NOH": 12,
+      "*N": 15,
+      "*NH": 12,
+      "*NH2": 15,
+      "*NH3": 12
+    },
+    "by_framework": {
+      "porphine-box": 165
+    },
+    "structures": 78
+  }
+}

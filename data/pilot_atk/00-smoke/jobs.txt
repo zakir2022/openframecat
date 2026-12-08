@@ -1,0 +1,3 @@
+smoke_lcao_pbeu	atk
+smoke_pw_pbe	atk
+smoke_lcao_hse	atk

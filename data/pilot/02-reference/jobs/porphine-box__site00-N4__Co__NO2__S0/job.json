@@ -1,0 +1,33 @@
+{
+  "job_id": "porphine-box/site00-N4/Co/NO2/S0",
+  "kind": "site",
+  "framework": "porphine-box",
+  "framework_source": "idealised D4h porphine, 22x22x15 A box",
+  "site_id": 0,
+  "site_kind": "N4",
+  "site_multiplicity": 1,
+  "metal": "Co",
+  "oxidation_state": 2,
+  "adsorbate": "NO2",
+  "unpaired": 0,
+  "charge": 0,
+  "metal_index": 36,
+  "priority": 2,
+  "reactions": "NO3RR_NH3",
+  "protocol": "OFC-PBEU-D3-v1",
+  "protocol_hash": "878f460572d6",
+  "potcars": [
+    "N",
+    "C",
+    "H",
+    "Co",
+    "O"
+  ],
+  "input_hash": "0f3d29729ac981c03037b26e92c7e86f8743386b356e1dffd8d6cddef28beab9",
+  "metal_index_poscar": 37,
+  "software": {
+    "openframecat": "0.1.0.dev0",
+    "reticore": "0.4.0.dev0",
+    "ase": "3.30.0"
+  }
+}

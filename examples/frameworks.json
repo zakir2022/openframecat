@@ -1,0 +1,9 @@
+[
+  {"name": "COF-366", "path": "cifs/COF-366.cif", "family": "porphyrin COF (imine)", "source": "TO FILL: CURATED-COFs id", "notes": "Lin et al., Science 2015 (Co-COF-366 CO2RR)"},
+  {"name": "COF-367", "path": "cifs/COF-367.cif", "family": "porphyrin COF (imine)", "source": "TO FILL: CURATED-COFs id", "notes": "Lin et al., Science 2015"},
+  {"name": "DhaTph", "path": "cifs/DhaTph.cif", "family": "porphyrin COF (imine)", "source": "TO FILL: CURATED-COFs id", "notes": ""},
+  {"name": "Pc-COF", "path": "cifs/Pc-COF.cif", "family": "phthalocyanine COF", "source": "TO FILL: CURATED-COFs id", "notes": "N4 pocket in a phthalocyanine node"},
+  {"name": "PCN-222", "path": "cifs/PCN-222.cif", "family": "porphyrin MOF (Zr)", "source": "TO FILL: CoRE MOF 2024 refcode", "notes": "also known as MOF-545"},
+  {"name": "PCN-224", "path": "cifs/PCN-224.cif", "family": "porphyrin MOF (Zr)", "source": "TO FILL: CoRE MOF 2024 refcode", "notes": ""},
+  {"name": "MOF-525", "path": "cifs/MOF-525.cif", "family": "porphyrin MOF (Zr)", "source": "TO FILL: CoRE MOF 2024 refcode", "notes": ""}
+]
