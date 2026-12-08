@@ -18,11 +18,11 @@
   "protocol_hash": "d86fd345e2b8",
   "engine": "atk",
   "potcars": [],
-  "input_hash": "88cb38d73027abf6140cfaf1b5b61cddd172fb8a7b9b2e86644b626dbbd60683",
+  "input_hash": "14fa7dd36cc58918413d06c61c41b7b78c77591b639b7f75d7d2a1221cfdad3c",
   "metal_index_poscar": 36,
   "software": {
     "openframecat": "0.1.0.dev0",
-    "reticore": "0.4.0.dev0",
+    "reticore": "0.4.0",
     "ase": "3.30.0"
   }
 }

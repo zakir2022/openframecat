@@ -6,20 +6,17 @@ NumPy; everything else is optional.
 ## pip
 
 ```bash
-pip install git+https://github.com/zakir2022/reticore.git
-pip install git+https://github.com/zakir2022/openframecat.git
-pip install "openframecat[plot]"      # volcano and parity plots (matplotlib)
+pip install openframecat             # also installs reticore>=0.4.0
+pip install "openframecat[plot]"     # volcano and parity plots (matplotlib)
+pip install "openframecat[ml]"       # active learning (scikit-learn, joblib)
 ```
-
-Once both packages are on PyPI this becomes `pip install openframecat`.
 
 ## conda
 
 ```bash
 conda create -n ofc -c conda-forge python=3.12 ase numpy matplotlib
 conda activate ofc
-pip install git+https://github.com/zakir2022/reticore.git
-pip install git+https://github.com/zakir2022/openframecat.git
+pip install openframecat
 ```
 
 ## ML potentials (benchmark only)

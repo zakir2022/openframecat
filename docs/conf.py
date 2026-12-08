@@ -1,9 +1,14 @@
 """Sphinx configuration for the OpenFrameCat manual."""
 
+import re
+from pathlib import Path
+
+_init = Path(__file__).resolve().parents[1] / "src" / "openframecat" / "__init__.py"
+
 project = "OpenFrameCat"
 author = "Zakir Ullah"
 copyright = "2026, Zakir Ullah"
-release = "0.1.0.dev0"
+release = re.search(r'__version__ = "([^"]+)"', _init.read_text()).group(1)
 
 extensions = [
     "myst_nb",

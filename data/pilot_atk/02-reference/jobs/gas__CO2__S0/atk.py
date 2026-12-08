@@ -298,7 +298,7 @@ def _gap_from_bands(bs):
 
 
 def _band_gap(cfg, result):
-    """Band gap on the SCF k-mesh plus any extra k-points (FrameGap band path)."""
+    """Band gap on the SCF k-mesh plus any extra k-points (e.g. a band path)."""
     kpts = S["band_gap_kpoints"]
     try:
         bs = _first(

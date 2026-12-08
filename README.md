@@ -8,7 +8,8 @@
   <a href="https://github.com/zakir2022/openframecat/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/zakir2022/openframecat/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776AB?logo=python&logoColor=white">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
-  <img alt="Status" src="https://img.shields.io/badge/status-early%20development-orange">
+  <a href="https://pypi.org/project/openframecat/"><img alt="PyPI" src="https://img.shields.io/pypi/v/openframecat"></a>
+  <img alt="Status" src="https://img.shields.io/badge/status-alpha-orange">
 </p>
 
 ---
@@ -52,9 +53,11 @@ CO2RR → CO and NO3RR → NH3 intermediate, every plausible spin state, about
 ## Installation
 
 ```bash
-pip install git+https://github.com/zakir2022/reticore.git
-pip install git+https://github.com/zakir2022/openframecat.git
+pip install openframecat            # also installs reticore, the shared core library
+pip install "openframecat[plot]"    # adds matplotlib for volcano and parity plots
 ```
+
+OpenFrameCat 0.1.0 is an early (alpha) release; interfaces may still change.
 
 ## Quick start
 

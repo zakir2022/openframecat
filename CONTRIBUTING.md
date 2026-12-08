@@ -17,8 +17,7 @@ Please open an [issue](https://github.com/zakir2022/openframecat/issues) and inc
 ```bash
 git clone https://github.com/zakir2022/openframecat.git
 cd openframecat
-pip install ci/wheels/*.whl   # shared core (reticore), until it is on PyPI
-pip install -e ".[dev]"
+pip install -e ".[dev]"      # also installs reticore from PyPI
 ```
 
 ## Before opening a pull request

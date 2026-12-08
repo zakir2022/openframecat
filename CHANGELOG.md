@@ -1,7 +1,16 @@
 # Changelog
 
-## 0.1.0.dev0 (unreleased)
+All notable changes to OpenFrameCat are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[semantic versioning](https://semver.org/).
 
+## [Unreleased]
+
+## [0.1.0] - 2026-12-08
+
+First public release.
+
+### Added
 - Site models (site finding, metalation, intermediates, spin states) are built directly on reticore, so reticore is the only scientific dependency besides ASE and NumPy
 - Code of conduct, support section and issue templates for the public repository.
 - Frozen, hashed DFT protocol (`OFC-PBEU-D3-v1`), r2SCAN subset protocol and pilot test protocols
@@ -15,3 +24,6 @@
 - Active learning (`openframecat next`, `openframecat.active`): grows the data set in rounds, choosing the structures a Gaussian-process model of adsorption energies is least sure about, diverse and within a job budget; clean sites and gas references come first
 - Fine-tuned baselines (`openframecat finetune`, `openframecat.finetune`): export the records split by structure, with a held-out metal, and write a MACE fine-tuning bundle for the server
 - Manual with quickstart, user guide, four tutorials and a worked example
+
+### Changed
+- Depends on reticore 0.4.0 from PyPI (no vendored wheel); the generated QuantumATK pilot inputs under `data/pilot_atk/` are refreshed for it.

@@ -7,8 +7,8 @@ abstract: >-
   metal sites in covalent and metal-organic frameworks, with HER, CO2RR and NO3RR
   intermediates in every plausible spin state, and benchmarks universal machine-learned
   interatomic potentials against it.
-version: 0.1.0.dev0
-date-released: "2026-12-03"
+version: 0.1.0
+date-released: "2026-12-08"
 license: MIT
 repository-code: "https://github.com/zakir2022/openframecat"
 keywords:
