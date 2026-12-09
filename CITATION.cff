@@ -10,6 +10,7 @@ abstract: >-
 version: 0.1.0
 date-released: "2026-12-08"
 license: MIT
+doi: "10.5281/zenodo.24994484"
 repository-code: "https://github.com/zakir2022/openframecat"
 keywords:
   - covalent organic frameworks

@@ -6,6 +6,9 @@ All notable changes to OpenFrameCat are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Zenodo DOI (10.5281/zenodo.24994484) in the README badge, citation section and `CITATION.cff`.
+
 ## [0.1.0] - 2026-12-08
 
 First public release.
